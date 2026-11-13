@@ -1,0 +1,48 @@
+import numpy
+import snntorch
+import torch
+
+from datasets import load_dataset
+
+from sklearn.feature_extraction.text import TfidfVectorizer, TfidfTransformer
+from sklearn.linear_model import LogisticRegressionCV
+
+
+#loads datasets with specfic splits for training, validation, and testing
+train_set = load_dataset("DeepPavlov/clinc150", split="train")
+validation_set = load_dataset("DeepPavlov/clinc150", split="validation")
+test_set = load_dataset("DeepPavlov/clinc150", split="test")
+print(train_set)
+
+tfidf = TfidfVectorizer(ngram_range=(1,5), max_features=500000)
+model = LogisticRegressionCV()
+
+#training_utterances = [utterance for utterance, label in train_set]
+#training_labels = [label for utterance, label in train_set]
+
+train_set = train_set.filter(lambda row: row["label"] is not None)
+training_utterances = train_set["utterance"]
+training_labels = train_set["label"]
+
+# from collections import Counter
+# print(Counter(type(l) for l in training_labels))
+# print(train_set[0])
+# print(train_set.features)
+#applies tfidf to dataset
+training_weighted_utterances = tfidf.fit_transform(training_utterances)
+# print(training_weighted_utterances)
+# trains model on dataset
+model.fit(training_weighted_utterances, training_labels)
+
+validation_set = validation_set.filter(lambda row: row["label"] is not None)
+validation_utterances = validation_set["utterance"]
+validation_labels = validation_set["label"]
+
+# validation_utterances = [utterance for utterance, label in validation_set]
+# validation_labels = [label for utterance, label in validation_set]
+validation_weighted_utterances = tfidf.transform(validation_utterances)
+
+# scores the model based on accuracy
+test_score = model.score(validation_weighted_utterances, validation_labels)
+
+print(test_score)
