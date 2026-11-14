@@ -14,8 +14,25 @@ validation_set = load_dataset("DeepPavlov/clinc150", split="validation")
 test_set = load_dataset("DeepPavlov/clinc150", split="test")
 print(train_set)
 
-tfidf = TfidfVectorizer(ngram_range=(1,5), max_features=500000)
-model = LogisticRegressionCV()
+# tfidf = TfidfVectorizer(ngram_range=(1,5), max_features=500000)
+# model = LogisticRegressionCV()
+
+tfidf = TfidfVectorizer(
+    ngram_range=(1, 2),
+    min_df=2,            # drop n-grams that appear only once
+    max_features=30000,
+    sublinear_tf=True,
+)
+
+model = LogisticRegressionCV(
+    Cs=[1, 10, 100],     # fewer candidates than the default 10
+    cv=3,
+    scoring="accuracy",  # silences the scoring FutureWarning
+    l1_ratios=(0,),      # silences the l1_ratios FutureWarning
+    use_legacy_attributes=False,
+    max_iter=1000,
+    n_jobs=1,            # more jobs = more copies in RAM
+)
 
 #training_utterances = [utterance for utterance, label in train_set]
 #training_labels = [label for utterance, label in train_set]
