@@ -1,0 +1,48 @@
+{
+  "builder_name": "parquet",
+  "citation": "",
+  "config_name": "default",
+  "dataset_name": "clinc150",
+  "dataset_size": 1305945,
+  "description": "",
+  "download_size": 542584,
+  "features": {
+    "utterance": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "label": {
+      "dtype": "int64",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 1848529,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 857605,
+      "num_examples": 15200,
+      "dataset_name": "clinc150"
+    },
+    "validation": {
+      "name": "validation",
+      "num_bytes": 160686,
+      "num_examples": 3100,
+      "dataset_name": "clinc150"
+    },
+    "test": {
+      "name": "test",
+      "num_bytes": 287654,
+      "num_examples": 5500,
+      "dataset_name": "clinc150"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}
